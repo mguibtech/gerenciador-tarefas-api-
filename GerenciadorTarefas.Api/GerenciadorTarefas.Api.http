@@ -1,0 +1,11 @@
+@GerenciadorTarefas.Api_HostAddress = http://localhost:5222
+
+GET {{GerenciadorTarefas.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{GerenciadorTarefas.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
