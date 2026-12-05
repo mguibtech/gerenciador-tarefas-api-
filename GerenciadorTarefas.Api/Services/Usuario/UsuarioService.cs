@@ -22,9 +22,29 @@ namespace GerenciadorTarefas.Api.Services.Usuario
             throw new NotImplementedException();
         }
 
-        public Task<ResponseModel<UsuarioModel>> BuscarUsuarioPorId(int idUsuario)
+        public async Task<ResponseModel<UsuarioModel>> BuscarUsuarioPorId(int idUsuario)    
         {
-            throw new NotImplementedException();
+            ResponseModel<UsuarioModel> resposta = new ResponseModel<UsuarioModel>();
+            try
+            {
+                var usuario = await _context.Usuarios.FirstOrDefaultAsync(usuarioBanco => usuarioBanco.Id == idUsuario);
+                if (usuario == null)
+                {
+                    resposta.Mensagem = "Usuário não encontrado.";
+                    resposta.Status = false;
+                    return resposta;
+                }
+                resposta.Dados = usuario;
+                resposta.Status = true;
+                resposta.Mensagem = "Usuário encontrado com sucesso.";
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                resposta.Mensagem = ex.Message;
+                resposta.Status = false;
+                return resposta;
+            }
         }
 
         public async Task<ResponseModel<List<UsuarioModel>>> ListarUsuarios()
@@ -35,6 +55,8 @@ namespace GerenciadorTarefas.Api.Services.Usuario
                 var usuarios = await _context.Usuarios.ToListAsync();
 
                 resposta.Dados = usuarios;
+                resposta.Status = true;
+                resposta.Mensagem = "Usuários listados com sucesso.";
                 return resposta;
             }
             catch (Exception ex)
