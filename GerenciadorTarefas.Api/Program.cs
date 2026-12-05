@@ -1,4 +1,5 @@
 using GerenciadorTarefas.Api.Data;
+using GerenciadorTarefas.Api.Services.Usuario;
 using Microsoft.EntityFrameworkCore;
 
 
@@ -11,6 +12,9 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+    
+builder.Services.AddScoped<IUsuarioInterface, UsuarioService>();
 
 var app = builder.Build();
 
