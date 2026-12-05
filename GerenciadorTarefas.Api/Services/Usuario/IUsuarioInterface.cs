@@ -17,5 +17,6 @@ namespace GerenciadorTarefas.Api.Services.Usuario
         Task<ResponseModel<List<UsuarioModel>>> CriarUsuario(UsuarioCriacaoDto usuarioCriacaoDto);
         Task<ResponseModel<List<UsuarioModel>>> AtualizarUsuario(int idUsuario, UsuarioEdicaoDto usuarioAtualizacaoDto);
         Task<ResponseModel<List<UsuarioModel>>> DeletarUsuario(int usuarioId);
+        Task<ResponseModel<UsuarioModel>> BuscarUsuarioPorEmail(string email);
     }
 }

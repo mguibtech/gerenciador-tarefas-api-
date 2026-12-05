@@ -61,5 +61,12 @@ namespace GerenciadorTarefas.Api.Controllers
             return Ok(usuario);
         }
 
+        [HttpGet("BuscarUsuarioPorEmail/{email}")]
+        public async Task<ActionResult<ResponseModel<UsuarioModel>>> BuscarUsuarioPorEmail(string email)
+        {
+            var usuario = await _usuarioInterface.BuscarUsuarioPorEmail(email);
+            return Ok(usuario);
+        }
+
     }
 }

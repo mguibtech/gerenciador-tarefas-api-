@@ -187,5 +187,30 @@ namespace GerenciadorTarefas.Api.Services.Usuario
                 return resposta;
             }
         }
+
+        public async Task<ResponseModel<UsuarioModel>> BuscarUsuarioPorEmail(string email)
+        {
+            ResponseModel<UsuarioModel> resposta = new ResponseModel<UsuarioModel>();
+            try
+            {
+                var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email);
+                if (usuario == null)
+                {
+                    resposta.Mensagem = "Usuário não encontrado.";
+                    return resposta;
+                }
+
+                resposta.Dados = usuario;
+                resposta.Status = true;
+                resposta.Mensagem = "Usuário encontrado com sucesso.";
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                resposta.Mensagem = ex.Message;
+                resposta.Status = false;
+                return resposta;
+            }
+        }
     }
 }
