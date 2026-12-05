@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using GerenciadorTarefas.Api.Data;
+using GerenciadorTarefas.Api.Dto.Usuario;
 using GerenciadorTarefas.Api.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -60,6 +61,34 @@ namespace GerenciadorTarefas.Api.Services.Usuario
                 resposta.Dados = usuario;
                 resposta.Status = true;
                 resposta.Mensagem = "Usuário encontrado com sucesso.";
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                resposta.Mensagem = ex.Message;
+                resposta.Status = false;
+                return resposta;
+            }
+        }
+
+        public async Task<ResponseModel<List<UsuarioModel>>> CriarUsuario(UsuarioCriacaoDto usuarioCriacaoDto)
+        {
+            ResponseModel<List<UsuarioModel>> resposta = new ResponseModel<List<UsuarioModel>>();
+            try
+            {
+                var usuario = new UsuarioModel
+                {
+                    Nome = usuarioCriacaoDto.Nome,
+                    Sobrenome = usuarioCriacaoDto.Sobrenome,
+                    Email = usuarioCriacaoDto.Email
+                };
+
+                _context.Usuarios.Add(usuario);
+                await _context.SaveChangesAsync();
+
+                resposta.Dados = await _context.Usuarios.ToListAsync();
+                resposta.Status = true;
+                resposta.Mensagem = "Usuário criado com sucesso.";
                 return resposta;
             }
             catch (Exception ex)

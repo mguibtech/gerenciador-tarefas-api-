@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using GerenciadorTarefas.Api.Dto.Usuario;
 using GerenciadorTarefas.Api.Models;
 using GerenciadorTarefas.Api.Services.Usuario;
 using Microsoft.AspNetCore.Mvc;
@@ -39,6 +40,12 @@ namespace GerenciadorTarefas.Api.Controllers
             return Ok(usuario);
         }
 
+        [HttpPost("CriarUsuario")]
+        public async Task<ActionResult<ResponseModel<List<UsuarioModel>>>> CriarUsuario([FromBody] UsuarioCriacaoDto usuarioCriacaoDto)
+        {
+            var usuario = await _usuarioInterface.CriarUsuario(usuarioCriacaoDto);
+            return Ok(usuario);
+        }
 
     }
 }
