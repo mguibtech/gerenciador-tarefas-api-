@@ -18,6 +18,38 @@ namespace GerenciadorTarefas.Api.Services.Usuario
             _context = context;
         }
 
+        public async Task<ResponseModel<List<UsuarioModel>>> AtualizarUsuario(int idUsuario, UsuarioEdicaoDto usuarioAtualizacaoDto)
+        {
+            ResponseModel<List<UsuarioModel>> resposta = new ResponseModel<List<UsuarioModel>>();
+            try
+            {
+                var usuario = await _context.Usuarios.FirstOrDefaultAsync(usuarioBanco => usuarioBanco.Id == idUsuario);
+                if (usuario == null)
+                {
+                    resposta.Mensagem = "Usuário não encontrado.";
+                    return resposta;
+                }
+
+                usuario.Nome = usuarioAtualizacaoDto.Nome;
+                usuario.Sobrenome = usuarioAtualizacaoDto.Sobrenome;
+                usuario.Email = usuarioAtualizacaoDto.Email;
+
+                _context.Usuarios.Update(usuario);
+                await _context.SaveChangesAsync();
+
+                resposta.Dados = await _context.Usuarios.ToListAsync();
+                resposta.Status = true;
+                resposta.Mensagem = "Usuário atualizado com sucesso.";
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                resposta.Mensagem = ex.Message;
+                resposta.Status = false;
+                return resposta;
+            }
+        }
+
         public async Task<ResponseModel<UsuarioModel>> BuscarUsarioPorIdTarefa(int idTarefa)
         {
             ResponseModel<UsuarioModel> resposta = new ResponseModel<UsuarioModel>();
@@ -109,6 +141,34 @@ namespace GerenciadorTarefas.Api.Services.Usuario
                 resposta.Dados = usuarios;
                 resposta.Status = true;
                 resposta.Mensagem = "Usuários listados com sucesso.";
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                resposta.Mensagem = ex.Message;
+                resposta.Status = false;
+                return resposta;
+            }
+        }
+
+        public async Task<ResponseModel<List<UsuarioModel>>> DeletarUsuario(int usuarioId)
+        {
+            ResponseModel<List<UsuarioModel>> resposta = new ResponseModel<List<UsuarioModel>>();
+            try
+            {
+                var usuario = await _context.Usuarios.FirstOrDefaultAsync(usuarioBanco => usuarioBanco.Id == usuarioId);
+                if (usuario == null)
+                {
+                    resposta.Mensagem = "Usuário não encontrado.";
+                    return resposta;
+                }
+
+                _context.Remove(usuario);
+                await _context.SaveChangesAsync();
+
+                resposta.Dados = await _context.Usuarios.ToListAsync();
+                resposta.Status = true;
+                resposta.Mensagem = "Usuário deletado com sucesso!";
                 return resposta;
             }
             catch (Exception ex)

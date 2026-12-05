@@ -47,5 +47,19 @@ namespace GerenciadorTarefas.Api.Controllers
             return Ok(usuario);
         }
 
+        [HttpPut("AtualizarUsuario/{idUsuario}")]
+        public async Task<ActionResult<ResponseModel<List<UsuarioModel>>>> AtualizarUsuario(int idUsuario, [FromBody] UsuarioEdicaoDto usuarioAtualizacaoDto)
+        {
+            var usuario = await _usuarioInterface.AtualizarUsuario(idUsuario, usuarioAtualizacaoDto);
+            return Ok(usuario);
+        }
+
+        [HttpDelete("DeletarUsuario/{idUsuario}")]
+        public async Task<ActionResult<ResponseModel<List<UsuarioModel>>>> DeletarUsuario(int idUsuario)
+        {
+            var usuario = await _usuarioInterface.DeletarUsuario(idUsuario);
+            return Ok(usuario);
+        }
+
     }
 }
