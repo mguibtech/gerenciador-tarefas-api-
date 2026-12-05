@@ -163,6 +163,15 @@ namespace GerenciadorTarefas.Api.Services.Usuario
                     return resposta;
                 }
 
+                var tarefasDoUsuario = await _context.Tarefas
+                    .Where(t => t.UsuarioId == usuarioId)
+                    .ToListAsync();
+
+                foreach (var tarefa in tarefasDoUsuario)
+                {
+                    tarefa.UsuarioId = null;
+                }
+
                 _context.Remove(usuario);
                 await _context.SaveChangesAsync();
 
