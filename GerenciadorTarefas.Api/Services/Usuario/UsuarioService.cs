@@ -17,9 +17,32 @@ namespace GerenciadorTarefas.Api.Services.Usuario
             _context = context;
         }
 
-        public Task<ResponseModel<UsuarioModel>> BuscarUsarioPorIdTarefa(int idTarefa)
+        public async Task<ResponseModel<UsuarioModel>> BuscarUsarioPorIdTarefa(int idTarefa)
         {
-            throw new NotImplementedException();
+            ResponseModel<UsuarioModel> resposta = new ResponseModel<UsuarioModel>();
+            try
+            {
+                var tarefa = await _context.Tarefas
+                    .Include(a => a.Usuario)
+                    .FirstOrDefaultAsync(tarefaBanco => tarefaBanco.Id == idTarefa);
+
+                if (tarefa == null)
+                {
+                    resposta.Mensagem = "Usuario não encontrado.";
+                    resposta.Status = false;
+                    return resposta;
+                }
+                resposta.Dados = tarefa.Usuario;
+                resposta.Status = true;
+                resposta.Mensagem = "Usuário encontrado com sucesso.";
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                resposta.Mensagem = ex.Message;
+                resposta.Status = false;
+                return resposta;
+            }
         }
 
         public async Task<ResponseModel<UsuarioModel>> BuscarUsuarioPorId(int idUsuario)    

@@ -32,5 +32,13 @@ namespace GerenciadorTarefas.Api.Controllers
             return Ok(usuario);
         }
 
+        [HttpGet("BuscarUsuarioPorIdTarefa/{idTarefa}")]
+        public async Task<ActionResult<ResponseModel<UsuarioModel>>> BuscarUsuarioPorIdTarefa(int idTarefa)
+        {
+            var usuario = await _usuarioInterface.BuscarUsarioPorIdTarefa(idTarefa);
+            return Ok(usuario);
+        }
+
+
     }
 }
