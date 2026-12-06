@@ -41,7 +41,7 @@ namespace GerenciadorTarefas.Api.Controllers
             return Ok(tarefa);
         }
 
-        [HttpPut("AlterarStatusTarefa/{idTarefa}")]
+        [HttpPatch("AlterarStatusTarefa/{idTarefa}")]
         public async Task<ActionResult<ResponseModel<TarefasModel>>> AlterarStatusTarefa(int idTarefa, [FromBody] StatusTarefa novoStatus)
         {
             var tarefa = await _tarefasInterface.AlterarStatusTarefa(idTarefa, novoStatus);

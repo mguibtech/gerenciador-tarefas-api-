@@ -8,14 +8,12 @@ namespace GerenciadorTarefas.Api.Dto.Tarefas
 {
     public class TarefaEdicaoDto
     {
-        public int Id { get; set; }
+        
         public string Titulo { get; set; } = string.Empty;
         public string Descricao { get; set; } = string.Empty;
-        public DateTime DataCriacao { get; set; } = DateTime.Now;
-        public DateTime? DataConclusao { get; set; }
+        
         public Enums.StatusTarefa Status { get; set; } = Enums.StatusTarefa.Pendente;
 
         public int? UsuarioId { get; set; }
-        public UsuarioModel? Usuario { get; set; }
     }
 }

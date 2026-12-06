@@ -24,9 +24,11 @@ namespace GerenciadorTarefas.Api.Services.Tarefas
             try
             {
                 var tarefa = await _context.Tarefas.FirstOrDefaultAsync(tarefaBanco => tarefaBanco.Id == idTarefa);
+                tarefa.DataConclusao = novoStatus == StatusTarefa.Concluida ? DateTime.Now : null;
                 if (tarefa == null)
                 {
                     resposta.Mensagem = "Tarefa não encontrada.";
+                    resposta.Status = false;
                     return resposta;
                 }
 
@@ -90,6 +92,7 @@ namespace GerenciadorTarefas.Api.Services.Tarefas
                 if (tarefa == null)
                 {
                     resposta.Mensagem = "Tarefa não encontrada.";
+                    resposta.Status = false;
                     return resposta;
                 }   
                 resposta.Dados = tarefa;
