@@ -21,9 +21,13 @@ namespace GerenciadorTarefas.Api.Controllers
         }
         
         [HttpGet("ListarTarefas")]
-        public async Task<ActionResult<ResponseModel<List<TarefasModel>>>> ListarTarefas()
+        public async Task<ActionResult<ResponseModel<List<TarefasModel>>>> ListarTarefas(
+            [FromQuery] StatusTarefa? status = null,
+            [FromQuery] int pagina = 1,
+            [FromQuery] int tamanhoPagina = 10
+        )
         {
-            var tarefas = await _tarefasInterface.ListarTarefas();
+            var tarefas = await _tarefasInterface.ListarTarefas(status, pagina, tamanhoPagina);
             return Ok(tarefas);
         }
 
@@ -49,9 +53,13 @@ namespace GerenciadorTarefas.Api.Controllers
         }
 
         [HttpGet("ListarTarefasPorUsuario/{usuarioId}")]
-        public async Task<ActionResult<ResponseModel<List<TarefasModel>>>> ListarTarefasPorUsuario(int usuarioId)
+        public async Task<ActionResult<ResponseModel<List<TarefasModel>>>> ListarTarefasPorUsuario(
+            int usuarioId,
+            [FromQuery] StatusTarefa? status = null, 
+            [FromQuery] int pagina = 1, 
+            [FromQuery] int tamanhoPagina = 10)
         {
-            var tarefas = await _tarefasInterface.ListarTarefasPorUsuario(usuarioId);
+            var tarefas = await _tarefasInterface.ListarTarefasPorUsuario(usuarioId, status, pagina, tamanhoPagina);
             return Ok(tarefas);
         }
 

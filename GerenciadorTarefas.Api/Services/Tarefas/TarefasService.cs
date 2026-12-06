@@ -181,13 +181,19 @@ namespace GerenciadorTarefas.Api.Services.Tarefas
             }
         }
 
-        public async Task<ResponseModel<List<TarefasModel>>> ListarTarefas()
+        public async Task<ResponseModel<List<TarefasModel>>> ListarTarefas(StatusTarefa? status = null, int pagina = 1, int tamanhoPagina = 10)
         {
             ResponseModel<List<TarefasModel>> resposta = new ResponseModel<List<TarefasModel>>();
             try
             {
-                var tarefas = await _context.Tarefas
-                    .Include(t => t.Usuario)
+                var query = _context.Tarefas.Include(t => t.Usuario).AsQueryable();
+
+                if (status.HasValue)
+                    query = query.Where(t => t.Status == status.Value);
+
+                var tarefas = await query
+                    .Skip((pagina - 1) * tamanhoPagina)
+                    .Take(tamanhoPagina)
                     .ToListAsync();
 
                 if (tarefas.Count == 0)
@@ -211,13 +217,19 @@ namespace GerenciadorTarefas.Api.Services.Tarefas
             }
         }
 
-        public async Task<ResponseModel<List<TarefasModel>>> ListarTarefasPorUsuario(int usuarioId)
+        public async Task<ResponseModel<List<TarefasModel>>> ListarTarefasPorUsuario(int usuarioId, StatusTarefa? status = null, int pagina = 1, int tamanhoPagina = 10)
         {
             ResponseModel<List<TarefasModel>> resposta = new ResponseModel<List<TarefasModel>>();
             try
             {
-                var tarefas = await _context.Tarefas
-                    .Include(t => t.Usuario)
+                var query = _context.Tarefas.Include(t => t.Usuario).AsQueryable();
+
+                if (status.HasValue)
+                    query = query.Where(t => t.Status == status.Value);
+
+                var tarefas = await query
+                    .Skip((pagina - 1) * tamanhoPagina)
+                    .Take(tamanhoPagina)
                     .Where(t => t.UsuarioId == usuarioId)
                     .ToListAsync();
 
