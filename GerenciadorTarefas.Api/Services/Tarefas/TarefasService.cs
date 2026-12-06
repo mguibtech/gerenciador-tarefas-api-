@@ -20,22 +20,89 @@ namespace GerenciadorTarefas.Api.Services.Tarefas
         }
         public async Task<ResponseModel<TarefasModel>> AlterarStatusTarefa(int idTarefa, StatusTarefa novoStatus)
         {
-            throw new NotImplementedException();
+            ResponseModel<TarefasModel> resposta = new ResponseModel<TarefasModel>();
+            try
+            {
+                var tarefa = await _context.Tarefas.FirstOrDefaultAsync(tarefaBanco => tarefaBanco.Id == idTarefa);
+                if (tarefa == null)
+                {
+                    resposta.Mensagem = "Tarefa não encontrada.";
+                    return resposta;
+                }
+
+                tarefa.Status = novoStatus;
+                _context.Tarefas.Update(tarefa);
+                await _context.SaveChangesAsync();
+
+                resposta.Dados = tarefa;
+                resposta.Status = true;
+                resposta.Mensagem = "Status da tarefa alterado com sucesso.";
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                resposta.Mensagem = ex.Message;
+                resposta.Status = false;
+                return resposta;
+            }
         }
 
         public async Task<ResponseModel<TarefasModel>> AtualizarTarefa(int idTarefa, TarefaEdicaoDto tarefaAtualizacaoDto)
         {
-            throw new NotImplementedException();
+            ResponseModel<TarefasModel> resposta = new ResponseModel<TarefasModel>();
+            try
+            {
+                var tarefa = await _context.Tarefas.FirstOrDefaultAsync(tarefaBanco => tarefaBanco.Id == idTarefa);
+                if (tarefa == null)
+                {
+                    resposta.Mensagem = "Tarefa não encontrada.";
+                    return resposta;
+                }
+
+                tarefa.Titulo = tarefaAtualizacaoDto.Titulo;
+                tarefa.Descricao = tarefaAtualizacaoDto.Descricao;
+                tarefa.Status = tarefaAtualizacaoDto.Status;
+
+                _context.Tarefas.Update(tarefa);
+                await _context.SaveChangesAsync();
+
+                resposta.Dados = tarefa;
+                resposta.Status = true;
+                resposta.Mensagem = "Tarefa atualizada com sucesso.";
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                resposta.Mensagem = ex.Message;
+                resposta.Status = false;
+                return resposta;
+            }
         }
 
         public async Task<ResponseModel<TarefasModel>> BuscarTarefaPorId(int idTarefa)
         {
-            throw new NotImplementedException();
-        }
-
-        public async Task<ResponseModel<UsuarioModel>> BuscarUsuarioPorEmail(string email)
-        {
-            throw new NotImplementedException();
+            ResponseModel<TarefasModel> resposta = new ResponseModel<TarefasModel>();
+            try
+            {
+                var tarefa = await _context.Tarefas
+                    .Include(t => t.Usuario)
+                    .FirstOrDefaultAsync(tarefaBanco => tarefaBanco.Id == idTarefa);
+                if (tarefa == null)
+                {
+                    resposta.Mensagem = "Tarefa não encontrada.";
+                    return resposta;
+                }   
+                resposta.Dados = tarefa;
+                resposta.Status = true;
+                resposta.Mensagem = "Tarefa encontrada.";
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                resposta.Mensagem = ex.Message;
+                resposta.Status = false;
+                return resposta;
+            }
         }
 
         public async Task<ResponseModel<TarefasModel>> CriarTarefa(TarefaCriacaoDto tarefaCriacaoDto)

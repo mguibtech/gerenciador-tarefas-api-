@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using GerenciadorTarefas.Api.Dto.Tarefas;
+using GerenciadorTarefas.Api.Enums;
 using GerenciadorTarefas.Api.Models;
 using GerenciadorTarefas.Api.Services.Tarefas;
 using Microsoft.AspNetCore.Mvc;
@@ -24,6 +25,27 @@ namespace GerenciadorTarefas.Api.Controllers
         {
             var tarefas = await _tarefasInterface.ListarTarefas();
             return Ok(tarefas);
+        }
+
+        [HttpGet("BuscarTarefaPorId/{idTarefa}")]
+        public async Task<ActionResult<ResponseModel<TarefasModel>>> BuscarTarefaPorId(int idTarefa)
+        {
+            var tarefa = await _tarefasInterface.BuscarTarefaPorId(idTarefa);
+            return Ok(tarefa);
+        }
+
+        [HttpPut("AtualizarTarefa/{idTarefa}")]
+        public async Task<ActionResult<ResponseModel<TarefasModel>>> AtualizarTarefa(int idTarefa, TarefaEdicaoDto tarefaAtualizacaoDto)
+        {
+            var tarefa = await _tarefasInterface.AtualizarTarefa(idTarefa, tarefaAtualizacaoDto);
+            return Ok(tarefa);
+        }
+
+        [HttpPut("AlterarStatusTarefa/{idTarefa}")]
+        public async Task<ActionResult<ResponseModel<TarefasModel>>> AlterarStatusTarefa(int idTarefa, [FromBody] StatusTarefa novoStatus)
+        {
+            var tarefa = await _tarefasInterface.AlterarStatusTarefa(idTarefa, novoStatus);
+            return Ok(tarefa);
         }
 
         [HttpGet("ListarTarefasPorUsuario/{usuarioId}")]
