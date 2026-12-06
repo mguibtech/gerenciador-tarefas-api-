@@ -14,7 +14,7 @@ namespace GerenciadorTarefas.Api.Services.Tarefas
         Task<ResponseModel<TarefasModel>> BuscarTarefaPorId(int idTarefa);
         Task<ResponseModel<TarefasModel>> CriarTarefa(TarefaCriacaoDto tarefaCriacaoDto);
         Task<ResponseModel<TarefasModel>> AtualizarTarefa(int idTarefa, TarefaEdicaoDto tarefaAtualizacaoDto);
-        Task<ResponseModel<TarefasModel>> DeletarTarefa(int tarefaId);
+        Task<ResponseModel<List<TarefasModel>>> DeletarTarefa(int tarefaId);
         Task<ResponseModel<List<TarefasModel>>> ListarTarefasPorUsuario(int usuarioId);
         Task<ResponseModel<TarefasModel>> AlterarStatusTarefa(int idTarefa, StatusTarefa novoStatus);
         

@@ -18,34 +18,96 @@ namespace GerenciadorTarefas.Api.Services.Tarefas
         {
             _context = context;
         }
-        public Task<ResponseModel<TarefasModel>> AlterarStatusTarefa(int idTarefa, StatusTarefa novoStatus)
+        public async Task<ResponseModel<TarefasModel>> AlterarStatusTarefa(int idTarefa, StatusTarefa novoStatus)
         {
             throw new NotImplementedException();
         }
 
-        public Task<ResponseModel<TarefasModel>> AtualizarTarefa(int idTarefa, TarefaEdicaoDto tarefaAtualizacaoDto)
+        public async Task<ResponseModel<TarefasModel>> AtualizarTarefa(int idTarefa, TarefaEdicaoDto tarefaAtualizacaoDto)
         {
             throw new NotImplementedException();
         }
 
-        public Task<ResponseModel<TarefasModel>> BuscarTarefaPorId(int idTarefa)
+        public async Task<ResponseModel<TarefasModel>> BuscarTarefaPorId(int idTarefa)
         {
             throw new NotImplementedException();
         }
 
-        public Task<ResponseModel<UsuarioModel>> BuscarUsuarioPorEmail(string email)
+        public async Task<ResponseModel<UsuarioModel>> BuscarUsuarioPorEmail(string email)
         {
             throw new NotImplementedException();
         }
 
-        public Task<ResponseModel<TarefasModel>> CriarTarefa(TarefaCriacaoDto tarefaCriacaoDto)
+        public async Task<ResponseModel<TarefasModel>> CriarTarefa(TarefaCriacaoDto tarefaCriacaoDto)
         {
-            throw new NotImplementedException();
+            ResponseModel<TarefasModel> resposta = new ResponseModel<TarefasModel>();
+            try
+            {
+                UsuarioModel? usuario = null;
+                if (tarefaCriacaoDto.UsuarioId.HasValue)
+                {
+                    usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Id == tarefaCriacaoDto.UsuarioId.Value);
+                    if (usuario == null)
+                    {
+                        resposta.Mensagem = "Usuário não encontrado.";
+                        resposta.Status = false;
+                        return resposta;
+                    }
+                }
+
+                var novaTarefa = new TarefasModel
+                {
+                    Titulo = tarefaCriacaoDto.Titulo,
+                    Descricao = tarefaCriacaoDto.Descricao,
+                    Status = StatusTarefa.Pendente,
+                    DataCriacao = DateTime.Now,
+                    UsuarioId = tarefaCriacaoDto.UsuarioId,
+                    Usuario = usuario
+                };
+
+                _context.Tarefas.Add(novaTarefa);
+                await _context.SaveChangesAsync();
+
+                resposta.Dados = novaTarefa;
+                resposta.Status = true;
+                resposta.Mensagem = "Tarefa criada com sucesso.";
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                resposta.Mensagem = ex.Message;
+                resposta.Status = false;
+                return resposta;
+            }
         }
 
-        public Task<ResponseModel<TarefasModel>> DeletarTarefa(int tarefaId)
+        public async Task<ResponseModel<List<TarefasModel>>> DeletarTarefa(int tarefaId)
         {
-            throw new NotImplementedException();
+            ResponseModel<List<TarefasModel>> resposta = new ResponseModel<List<TarefasModel>>();
+            try
+            {
+                var tarefa = await _context.Tarefas.FirstOrDefaultAsync(t => t.Id == tarefaId);
+                if (tarefa == null)
+                {
+                    resposta.Mensagem = "Tarefa não encontrada.";
+                    resposta.Status = false;
+                    return resposta;
+                }
+
+                _context.Tarefas.Remove(tarefa);
+                await _context.SaveChangesAsync();
+
+                resposta.Dados = await _context.Tarefas.Include(t => t.Usuario).ToListAsync();
+                resposta.Status = true;
+                resposta.Mensagem = "Tarefa deletada com sucesso.";
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                resposta.Mensagem = ex.Message;
+                resposta.Status = false;
+                return resposta;
+            }
         }
 
         public async Task<ResponseModel<List<TarefasModel>>> ListarTarefas()
@@ -56,6 +118,14 @@ namespace GerenciadorTarefas.Api.Services.Tarefas
                 var tarefas = await _context.Tarefas
                     .Include(t => t.Usuario)
                     .ToListAsync();
+
+                if (tarefas.Count == 0)
+                {
+                    resposta.Dados = tarefas;
+                    resposta.Status = false;
+                    resposta.Mensagem = "Nenhuma tarefa encontrada.";
+                    return resposta;
+                }
 
                 resposta.Dados = tarefas;
                 resposta.Status = true;
@@ -70,9 +140,35 @@ namespace GerenciadorTarefas.Api.Services.Tarefas
             }
         }
 
-        public Task<ResponseModel<List<TarefasModel>>> ListarTarefasPorUsuario(int usuarioId)
+        public async Task<ResponseModel<List<TarefasModel>>> ListarTarefasPorUsuario(int usuarioId)
         {
-            throw new NotImplementedException();
+            ResponseModel<List<TarefasModel>> resposta = new ResponseModel<List<TarefasModel>>();
+            try
+            {
+                var tarefas = await _context.Tarefas
+                    .Include(t => t.Usuario)
+                    .Where(t => t.UsuarioId == usuarioId)
+                    .ToListAsync();
+
+                if (tarefas.Count == 0)
+                {
+                    resposta.Dados = tarefas;
+                    resposta.Status = false;
+                    resposta.Mensagem = "Nenhuma tarefa encontrada para o usuário especificado.";
+                    return resposta;
+                }
+
+                resposta.Dados = tarefas;
+                resposta.Status = true;
+                resposta.Mensagem = "Tarefas listadas com sucesso.";
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                resposta.Mensagem = ex.Message;
+                resposta.Status = false;
+                return resposta;
+            }
         }
     }
 }
