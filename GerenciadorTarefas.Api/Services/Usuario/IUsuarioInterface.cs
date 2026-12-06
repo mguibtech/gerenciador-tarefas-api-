@@ -11,7 +11,7 @@ namespace GerenciadorTarefas.Api.Services.Usuario
 {
     public interface IUsuarioInterface
     {
-        Task<ResponseModel<List<UsuarioModel>>> ListarUsuarios();
+        Task<ResponseModel<List<UsuarioModel>>> ListarUsuarios( int pagina = 1, int tamanhoPagina = 10);
         Task<ResponseModel<UsuarioModel>> BuscarUsuarioPorId(int idUsuario);
         Task<ResponseModel<UsuarioModel>> BuscarUsarioPorIdTarefa(int idTarefa);
         Task<ResponseModel<List<UsuarioModel>>> CriarUsuario(UsuarioCriacaoDto usuarioCriacaoDto);

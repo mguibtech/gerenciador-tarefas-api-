@@ -131,12 +131,12 @@ namespace GerenciadorTarefas.Api.Services.Usuario
             }
         }
 
-        public async Task<ResponseModel<List<UsuarioModel>>> ListarUsuarios()
+        public async Task<ResponseModel<List<UsuarioModel>>> ListarUsuarios(int pagina = 1, int tamanhoPagina = 10)
         {
             ResponseModel<List<UsuarioModel>> resposta = new ResponseModel<List<UsuarioModel>>();
             try
             {
-                var usuarios = await _context.Usuarios.ToListAsync();
+                var usuarios = await _context.Usuarios.Skip((pagina - 1) * tamanhoPagina).Take(tamanhoPagina).ToListAsync();
 
                 resposta.Dados = usuarios;
                 resposta.Status = true;

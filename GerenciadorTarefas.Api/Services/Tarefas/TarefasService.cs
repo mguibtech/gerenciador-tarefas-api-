@@ -222,7 +222,10 @@ namespace GerenciadorTarefas.Api.Services.Tarefas
             ResponseModel<List<TarefasModel>> resposta = new ResponseModel<List<TarefasModel>>();
             try
             {
-                var query = _context.Tarefas.Include(t => t.Usuario).AsQueryable();
+                var query = _context.Tarefas
+                    .Include(t => t.Usuario)
+                    .Where(t => t.UsuarioId == usuarioId)
+                    .AsQueryable();
 
                 if (status.HasValue)
                     query = query.Where(t => t.Status == status.Value);
@@ -230,7 +233,6 @@ namespace GerenciadorTarefas.Api.Services.Tarefas
                 var tarefas = await query
                     .Skip((pagina - 1) * tamanhoPagina)
                     .Take(tamanhoPagina)
-                    .Where(t => t.UsuarioId == usuarioId)
                     .ToListAsync();
 
                 if (tarefas.Count == 0)

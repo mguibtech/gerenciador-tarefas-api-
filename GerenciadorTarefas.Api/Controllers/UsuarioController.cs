@@ -20,9 +20,9 @@ namespace GerenciadorTarefas.Api.Controllers
         }
 
         [HttpGet("ListarUsuarios")]
-        public async Task<ActionResult<ResponseModel<List<UsuarioModel>>>> ListarUsuarios()
+        public async Task<ActionResult<ResponseModel<List<UsuarioModel>>>> ListarUsuarios( int pagina = 1, int tamanhoPagina = 10)
         {
-            var usuarios = await _usuarioInterface.ListarUsuarios();
+            var usuarios = await _usuarioInterface.ListarUsuarios(pagina, tamanhoPagina);
             return Ok(usuarios);
         }
 
